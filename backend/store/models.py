@@ -13,6 +13,7 @@ class Promotions(models.Model):
 class Product(models.Model):
     title = models.CharField(max_length=255)
     price = models.DecimalField(max_digits=6, decimal_places=2)
+    slug = models.SlugField()
     description = models.TextField()
     inventory = models.IntegerField()
     last_update = models.DateTimeField(auto_now=True)
@@ -58,7 +59,7 @@ class OrderItem(models.Model):
     quantity = models.PositiveSmallIntegerField()
     order = models.ForeignKey(Order, on_delete=models.PROTECT)
     product = models.ForeignKey(Product, on_delete=models.PROTECT)
-    unit_price = models.DateTimeField(max_digits=6, decimal_places=2)
+    unit_price = models.DecimalField(max_digits=6, decimal_places=2)
     
 
 class Cart(models.Model):
